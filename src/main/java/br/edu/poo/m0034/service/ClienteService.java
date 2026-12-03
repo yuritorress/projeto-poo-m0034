@@ -1,0 +1,46 @@
+package br.edu.poo.m0034.service;
+
+import br.edu.poo.m0034.dao.ClienteDAO;
+import br.edu.poo.m0034.model.Cliente;
+import br.edu.poo.m0034.util.ValidacaoException;
+import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
+import java.util.List;
+
+public class ClienteService {
+
+    private final ClienteDAO dao = new ClienteDAO();
+
+    public void cadastrar(Cliente c) throws ValidacaoException, SQLException {
+        c.validar();
+        dao.inserir(c);
+    }
+
+    public List<Cliente> listar() throws SQLException {
+        return dao.listar();
+    }
+
+    public Cliente buscar(int id) throws ValidacaoException, SQLException {
+        Cliente c = dao.buscarPorId(id);
+        if (c == null) {
+            throw new ValidacaoException("Cliente #" + id + " não encontrado.");
+        }
+        return c;
+    }
+
+    public void atualizar(Cliente c) throws ValidacaoException, SQLException {
+        c.validar();
+        buscar(c.getId()); // garante que o cliente existe
+        dao.atualizar(c);
+    }
+
+    public void excluir(int id) throws ValidacaoException, SQLException {
+        buscar(id); // garante que o cliente existe
+        try {
+            dao.deletar(id);
+        } catch (SQLIntegrityConstraintViolationException e) {
+            // Acontece quando o cliente ainda tem pedidos ligados a ele
+            throw new ValidacaoException("Não é possível excluir: este cliente possui pedidos.");
+        }
+    }
+}
