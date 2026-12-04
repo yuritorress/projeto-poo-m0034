@@ -80,6 +80,8 @@ DB_PORT=3306
 DB_NAME=delivery
 DB_USER=delivery_user
 DB_PASSWORD=
+
+> **Atenção:** o `DB_USER` e o `DB_PASSWORD` do `.env` precisam ser de um usuário que exista no **seu** MySQL. O script `database/setup.sql` cria o usuário `delivery_user`; se você pulou esse passo, ou prefere usar outro usuário (por exemplo, `root`), edite essas duas linhas do `.env` com os dados do seu MySQL. Se o usuário ou a senha estiverem errados, o programa mostra `Access denied for user` e não conecta. Ao usar outro usuário, o banco `delivery` precisa existir (`CREATE DATABASE delivery;`).
 ```
 
 Se o MySQL estiver em outra porta ou usar outro usuário, altere os valores no `.env`.
@@ -125,7 +127,7 @@ Variáveis, `final` e String; classes e objetos; construtores e atributos privad
 
 | Mensagem | Causa e solução |
 |---|---|
-| `Access denied for user` | O usuário não foi criado. Execute `database/setup.sql` (passo 3). |
+| `Access denied for user` | Usuário ou senha do `.env` não existem no seu MySQL. Execute `database/setup.sql` ou ajuste `DB_USER` e `DB_PASSWORD` no `.env`. |
 | `Communications link failure` | O MySQL não está rodando. Inicie o serviço MySQL80. |
 | `Não foi possível consultar o CEP` | Sem internet ou firewall bloqueando. O cadastro de cliente depende da API. |
 | `release version 17 not supported` | JDK mais antigo que o 17. Instale o JDK 17 ou superior. |
