@@ -44,7 +44,7 @@ mvn -v
 ### 2. Baixar o projeto
 
 ```
-git clone https://github.com/SEU-USUARIO/projeto-poo-m0034.git
+git clone https://github.com/yuritorress/projeto-poo-m0034.git
 cd projeto-poo-m0034
 ```
 
@@ -116,6 +116,7 @@ src/main/java/br/edu/poo/m0034/
 src/main/resources/schema.sql   # criação das tabelas
 database/setup.sql              # criação do banco e do usuário
 ```
+
 ## Conteúdos das aulas
 
 Variáveis, `final` e String; classes e objetos; construtores e atributos privados; retorno de função; laços e condicionais; herança; classe abstrata, interface e polimorfismo; arrays; tratamento de exceções (inclusive exceção própria); entrada de dados com `Scanner`; serialização; threads; padrões de projeto (Singleton e DAO).
@@ -129,6 +130,8 @@ Variáveis, `final` e String; classes e objetos; construtores e atributos privad
 | `Não foi possível consultar o CEP` | Sem internet ou firewall bloqueando. O cadastro de cliente depende da API. |
 | `release version 17 not supported` | JDK mais antigo que o 17. Instale o JDK 17 ou superior. |
 
-## Autoria
+## Autor
 
-Projeto individual. Matrícula com final 0034.
+Yuri Torres Fernandes
+
+Projeto Acadêmico – Disciplina de Programação Orientada a Objetos
