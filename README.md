@@ -1,6 +1,6 @@
 # Sistema de Delivery (CRUD em Java com MySQL)
 
-Projeto individual de Programação Orientada a Objetos. É uma aplicação de console para gerenciar **clientes** e **pedidos** de um delivery, com banco de dados MySQL e consulta de endereço pela API pública **ViaCEP**.
+Projeto de Programação Orientada a Objetos. É uma aplicação de console para gerenciar **clientes** e **pedidos** de um delivery, com banco de dados MySQL e consulta de endereço pela API pública **ViaCEP**.
 
 ## Funcionalidades
 
