@@ -79,7 +79,7 @@ DB_HOST=localhost
 DB_PORT=3306
 DB_NAME=delivery
 DB_USER=delivery_user
-DB_PASSWORD=delivery123
+DB_PASSWORD=
 ```
 
 Se o MySQL estiver em outra porta ou usar outro usuário, altere os valores no `.env`.

@@ -29,7 +29,7 @@ public class Conexao {
         String porta = obrigatorio(dotenv, "DB_PORT");
         String banco = obrigatorio(dotenv, "DB_NAME");
         this.usuario = obrigatorio(dotenv, "DB_USER");
-        this.senha = obrigatorio(dotenv, "DB_PASSWORD");
+        this.senha = dotenv.get("DB_PASSWORD", "");
 
         this.url = "jdbc:mysql://" + host + ":" + porta + "/" + banco
                 + "?useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true";
