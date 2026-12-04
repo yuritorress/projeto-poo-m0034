@@ -3,3 +3,4 @@ target/
 *.ser
 .vscode/
 .env
+backup_pedidos.ser
