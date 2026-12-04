@@ -117,10 +117,6 @@ src/main/resources/schema.sql   # criação das tabelas
 database/setup.sql              # criação do banco e do usuário
 ```
 
-## Conteúdos da disciplina aplicados
-
-Variáveis, `final` e String; classes e objetos; construtores e atributos privados; retorno de função; laços e condicionais; herança; classe abstrata, interface e polimorfismo; arrays; tratamento de exceções (inclusive exceção própria); entrada de dados com `Scanner`; serialização; threads; padrões de projeto (Singleton e DAO).
-
 ## Solução de problemas
 
 | Mensagem | Causa e solução |
