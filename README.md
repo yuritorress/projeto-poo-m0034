@@ -80,11 +80,11 @@ DB_PORT=3306
 DB_NAME=delivery
 DB_USER=delivery_user
 DB_PASSWORD=
-
-> **Atenção:** o `DB_USER` e o `DB_PASSWORD` do `.env` precisam ser de um usuário que exista no **seu** MySQL. O script `database/setup.sql` cria o usuário `delivery_user`; se você pulou esse passo, ou prefere usar outro usuário (por exemplo, `root`), edite essas duas linhas do `.env` com os dados do seu MySQL. Se o usuário ou a senha estiverem errados, o programa mostra `Access denied for user` e não conecta. Ao usar outro usuário, o banco `delivery` precisa existir (`CREATE DATABASE delivery;`).
 ```
 
 Se o MySQL estiver em outra porta ou usar outro usuário, altere os valores no `.env`.
+
+> **Atenção:** o `DB_USER` e o `DB_PASSWORD` do `.env` precisam ser de um usuário que exista no **seu** MySQL. O script `database/setup.sql` cria o usuário `delivery_user`; se você pulou esse passo, ou prefere usar outro usuário (por exemplo, `root`), edite essas duas linhas do `.env` com os dados do seu MySQL. Se o usuário ou a senha estiverem errados, o programa mostra `Access denied for user` e não conecta. Ao usar outro usuário, o banco `delivery` precisa existir (`CREATE DATABASE delivery;`).
 
 ### 5. Executar
 
