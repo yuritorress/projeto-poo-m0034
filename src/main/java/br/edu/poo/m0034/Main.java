@@ -1,67 +1,39 @@
 package br.edu.poo.m0034;
 
 import br.edu.poo.m0034.model.Cliente;
-import br.edu.poo.m0034.model.Pedido;
 import br.edu.poo.m0034.service.ClienteService;
-import br.edu.poo.m0034.service.PedidoService;
 import br.edu.poo.m0034.util.Conexao;
 import br.edu.poo.m0034.util.ValidacaoException;
-import java.math.BigDecimal;
 
 public class Main {
 
     public static void main(String[] args) {
         try {
             Conexao.getInstance().inicializarBanco();
-            ClienteService clientes = new ClienteService();
-            PedidoService pedidos = new PedidoService();
+            ClienteService service = new ClienteService();
 
-            Cliente c = new Cliente("João Pereira", "(81) 98888-7777", "joao@email.com", "50030-230");
-            clientes.cadastrar(c);
+            // CEP real: a API deve preencher o endereço
+            Cliente c = new Cliente("Carlos Lima", "(81) 97777-6666", "carlos@email.com", "01001-000");
+            service.preencherEndereco(c);
+            service.cadastrar(c);
+            System.out.println("Salvo: " + service.buscar(c.getId()));
 
-            // CREATE
-            Pedido p = new Pedido(c.getId(), "2 pizzas grandes de calabresa", new BigDecimal("89.90"));
-            pedidos.cadastrar(p);
-            System.out.println("Inserido: " + pedidos.buscar(p.getId()));
-
-            // READ
-            System.out.println("--- Todos os pedidos ---");
-            pedidos.listar().forEach(System.out::println);
-            System.out.println("--- Pedidos do cliente " + c.getNome() + " ---");
-            pedidos.listarPorCliente(c.getId()).forEach(System.out::println);
-
-            // UPDATE
-            p.setStatus("EM_PREPARO");
-            p.setValor(new BigDecimal("94.90"));
-            pedidos.atualizar(p);
-            System.out.println("Atualizado: " + pedidos.buscar(p.getId()));
-
-            // REGRA: cliente com pedido não pode ser excluído
+            // CEP com formato válido, mas que não existe
             try {
-                clientes.excluir(c.getId());
+                service.preencherEndereco(new Cliente("Teste", "81999990000", "t@t.com", "99999-999"));
             } catch (ValidacaoException e) {
-                System.out.println("Proteção OK: " + e.getMessage());
+                System.out.println("Erro esperado: " + e.getMessage());
             }
 
-            // REGRA: pedido precisa de cliente existente
+            // CEP com formato inválido
             try {
-                pedidos.cadastrar(new Pedido(9999, "Teste", BigDecimal.TEN));
+                service.preencherEndereco(new Cliente("Teste", "81999990000", "t@t.com", "123"));
             } catch (ValidacaoException e) {
-                System.out.println("Validação OK: " + e.getMessage());
+                System.out.println("Erro esperado: " + e.getMessage());
             }
 
-            // REGRA: valor maior que zero
-            try {
-                pedidos.cadastrar(new Pedido(c.getId(), "Suco de laranja", BigDecimal.ZERO));
-            } catch (ValidacaoException e) {
-                System.out.println("Validação OK: " + e.getMessage());
-            }
-
-            // DELETE (primeiro o pedido, depois o cliente)
-            pedidos.excluir(p.getId());
-            clientes.excluir(c.getId());
-            System.out.println("Limpeza feita. Pedidos: " + pedidos.listar().size()
-                    + " | Clientes: " + clientes.listar().size());
+            // Limpeza
+            service.excluir(c.getId());
 
         } catch (Exception e) {
             System.out.println("Erro: " + e.getMessage());

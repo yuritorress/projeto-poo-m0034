@@ -6,7 +6,8 @@ import br.edu.poo.m0034.util.ValidacaoException;
 import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
-
+import br.edu.poo.m0034.api.ConsultaCepTask;
+import br.edu.poo.m0034.api.Endereco;
 public class ClienteService {
 
     private final ClienteDAO dao = new ClienteDAO();
@@ -42,5 +43,35 @@ public class ClienteService {
             // Acontece quando o cliente ainda tem pedidos ligados a ele
             throw new ValidacaoException("Não é possível excluir: este cliente possui pedidos.");
         }
+    }
+
+        // Consulta o CEP em uma Thread e preenche o endereço do cliente
+    public void preencherEndereco(Cliente c) throws ValidacaoException {
+        ConsultaCepTask tarefa = new ConsultaCepTask(c.getCep());
+        Thread thread = new Thread(tarefa);
+        thread.start();
+
+        System.out.print("Consultando CEP");
+        try {
+            while (thread.isAlive()) {
+                System.out.print(".");
+                Thread.sleep(300);
+            }
+            thread.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new ValidacaoException("Consulta de CEP interrompida.");
+        }
+        System.out.println();
+
+        if (tarefa.getErro() != null) {
+            throw tarefa.getErro();
+        }
+
+        Endereco e = tarefa.getEndereco();
+        c.setLogradouro(e.getLogradouro());
+        c.setBairro(e.getBairro());
+        c.setCidade(e.getLocalidade());
+        c.setUf(e.getUf());
     }
 }
